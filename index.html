@@ -1,25 +1,78 @@
+
 <!DOCTYPE html>
-<html lang="te">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MCN Team Attendance</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#edf2f7;color:#172b4d}
-header{background:#10243a;color:white;text-align:center;padding:20px}
-main{max-width:600px;margin:20px auto;padding:12px}
-.card{background:white;padding:20px;margin-bottom:18px;border-radius:12px;box-shadow:0 3px 12px #0002}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#edf2f7;
+  color:#172b4d;
+}
+header{
+  background:#10243a;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+main{
+  max-width:600px;
+  margin:20px auto;
+  padding:12px;
+}
+.card{
+  background:white;
+  padding:20px;
+  margin-bottom:18px;
+  border-radius:12px;
+  box-shadow:0 3px 12px #0002;
+}
 h2{text-align:center}
-input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd5e0;border-radius:7px;font-size:16px}
-button{width:100%;padding:13px;margin-top:10px;border:0;border-radius:7px;background:#1769aa;color:white;font-size:16px;font-weight:bold}
+input,select{
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #ccd5e0;
+  border-radius:7px;
+  font-size:16px;
+}
+button{
+  width:100%;
+  padding:13px;
+  margin-top:10px;
+  border:0;
+  border-radius:7px;
+  background:#1769aa;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+}
 button:disabled{opacity:.6}
 #dashboard{display:none}
-.employee{padding:12px;margin:10px 0;background:#edf2f7;border-radius:8px}
-#message,#empMessage{text-align:center;color:#d12b2b}
-footer{text-align:center;padding:20px;color:#718096}
+.employee{
+  padding:12px;
+  margin:10px 0;
+  background:#edf2f7;
+  border-radius:8px;
+}
+#message,#empMessage{
+  text-align:center;
+  color:#d12b2b;
+  overflow-wrap:anywhere;
+}
+footer{
+  text-align:center;
+  padding:20px;
+  color:#718096;
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -31,11 +84,17 @@ footer{text-align:center;padding:20px;color:#718096}
 
 <section class="card" id="login">
 <h2>Admin Login</h2>
+
 <form id="loginForm">
-<input id="email" type="email" placeholder="Admin Email" required>
-<input id="password" type="password" placeholder="Password" required>
+<input id="email" type="email"
+placeholder="Admin Email" required>
+
+<input id="password" type="password"
+placeholder="Password" required>
+
 <button id="loginBtn">Login</button>
 </form>
+
 <p id="message"></p>
 </section>
 
@@ -51,9 +110,18 @@ footer{text-align:center;padding:20px;color:#718096}
 <h2>Employee Registration</h2>
 
 <form id="employeeForm">
-<input id="empName" placeholder="Employee Full Name" required>
-<input id="empId" placeholder="Employee ID" required>
-<input id="empPhone" type="tel" placeholder="Mobile Number" required>
+
+<input id="empName"
+placeholder="Employee Full Name" required>
+
+<input id="empId"
+placeholder="Employee ID" required>
+
+<input id="empPhone"
+type="tel"
+placeholder="Mobile Number"
+maxlength="10"
+required>
 
 <select id="empShift" required>
 <option value="">Select Shift</option>
@@ -61,7 +129,10 @@ footer{text-align:center;padding:20px;color:#718096}
 <option value="Night">Night Shift</option>
 </select>
 
-<button id="saveBtn" type="submit">Register Employee</button>
+<button id="saveBtn" type="submit">
+Register Employee
+</button>
+
 </form>
 
 <p id="empMessage"></p>
@@ -74,6 +145,7 @@ footer{text-align:center;padding:20px;color:#718096}
 </div>
 
 </section>
+
 </main>
 
 <footer>MCN Vijayawada</footer>
@@ -100,6 +172,7 @@ getDocs,
 serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
+
 const firebaseConfig = {
 apiKey: "AIzaSyAWz3nC-gyzpEPoJaYnJzfAlnLOhx9le8",
 authDomain: "mcn-attendence.firebaseapp.com",
@@ -118,6 +191,7 @@ const dashboard = document.getElementById("dashboard");
 const message = document.getElementById("message");
 
 async function verifyAdmin(user) {
+
 const adminRef = doc(db, "admins", user.uid);
 const adminDoc = await getDoc(adminRef);
 
@@ -129,14 +203,19 @@ adminDoc.data().active !== true
 await signOut(auth);
 throw new Error("Admin permission లేదు.");
 }
+
 }
 
 function showDashboard(user) {
+
 loginBox.style.display = "none";
 dashboard.style.display = "block";
+
 document.getElementById("adminEmail").textContent =
 "Admin: " + user.email;
+
 loadEmployees();
+
 }
 
 function showLogin() {
@@ -144,9 +223,12 @@ loginBox.style.display = "block";
 dashboard.style.display = "none";
 }
 
+
 // ADMIN LOGIN
+
 document.getElementById("loginForm")
 .addEventListener("submit", async (e) => {
+
 e.preventDefault();
 
 const btn = document.getElementById("loginBtn");
@@ -154,6 +236,7 @@ btn.disabled = true;
 message.textContent = "Checking...";
 
 try {
+
 const result = await signInWithEmailAndPassword(
 auth,
 document.getElementById("email").value.trim(),
@@ -164,27 +247,40 @@ await verifyAdmin(result.user);
 showDashboard(result.user);
 
 } catch(error) {
+
 message.textContent = error.message;
-if(auth.currentUser) await signOut(auth);
+
+if(auth.currentUser) {
+await signOut(auth);
+}
+
 showLogin();
 
 } finally {
+
 btn.disabled = false;
+
 }
+
 });
 
+
 // EMPLOYEE REGISTRATION
+
 document.getElementById("employeeForm")
 .addEventListener("submit", async (e) => {
+
 e.preventDefault();
 
 const btn = document.getElementById("saveBtn");
 const empMessage = document.getElementById("empMessage");
 
 btn.disabled = true;
+empMessage.style.color = "red";
 empMessage.textContent = "Saving...";
 
 try {
+
 if(!auth.currentUser) {
 throw new Error("Admin login అవసరం.");
 }
@@ -200,37 +296,59 @@ if(!/^\d{10}$/.test(phone)) {
 throw new Error("సరైన 10 అంకెల Mobile Number ఇవ్వండి.");
 }
 
+const snapshot = await getDocs(collection(db, "employees"));
+
+const duplicate = snapshot.docs.some(
+d => d.data().employeeId === empId
+);
+
+if(duplicate) {
+throw new Error("ఈ Employee ID ఇప్పటికే ఉంది.");
+}
+
 await addDoc(collection(db, "employees"), {
+
 name: name,
 employeeId: empId,
 phone: phone,
 shift: shift,
 active: true,
 createdAt: serverTimestamp()
+
 });
 
 empMessage.style.color = "green";
 empMessage.textContent = "Employee Registered Successfully!";
 
 document.getElementById("employeeForm").reset();
+
 await loadEmployees();
 
 } catch(error) {
+
 empMessage.style.color = "red";
 empMessage.textContent = error.message;
 
 } finally {
+
 btn.disabled = false;
+
 }
+
 });
 
+
 // EMPLOYEE LIST
+
 async function loadEmployees() {
+
 const list = document.getElementById("employeeList");
 list.textContent = "Loading...";
 
 try {
+
 const snapshot = await getDocs(collection(db, "employees"));
+
 list.replaceChildren();
 
 if(snapshot.empty) {
@@ -239,6 +357,7 @@ return;
 }
 
 snapshot.forEach((employee) => {
+
 const data = employee.data();
 
 const box = document.createElement("div");
@@ -248,6 +367,7 @@ const name = document.createElement("strong");
 name.textContent = data.name || "No Name";
 
 const details = document.createElement("p");
+
 details.textContent =
 "ID: " + (data.employeeId || "-") +
 " | Phone: " + (data.phone || "-") +
@@ -255,38 +375,56 @@ details.textContent =
 
 box.append(name, details);
 list.appendChild(box);
+
 });
 
 } catch(error) {
+
 list.textContent = "Error: " + error.message;
+
 }
+
 }
 
 document.getElementById("refreshBtn")
 .addEventListener("click", loadEmployees);
 
+
 // LOGOUT
+
 document.getElementById("logoutBtn")
 .addEventListener("click", async () => {
+
 await signOut(auth);
 showLogin();
+
 });
 
+
+// AUTH STATE
+
 onAuthStateChanged(auth, async (user) => {
+
 if(!user) {
 showLogin();
 return;
 }
 
 try {
+
 await verifyAdmin(user);
 showDashboard(user);
+
 } catch(error) {
+
 message.textContent = error.message;
 showLogin();
+
 }
+
 });
 
 </script>
+
 </body>
 </html>
