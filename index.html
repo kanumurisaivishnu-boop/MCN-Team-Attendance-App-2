@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCN Team Attendance</title>
+  <meta name="theme-color" content="#10243a">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172b4d;
+    }
+    header {
+      background: #10243a;
+      color: white;
+      padding: 25px 16px;
+      text-align: center;
+    }
+    main {
+      max-width: 500px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 3px 15px #00000012;
+    }
+    h2 { margin-top: 0; }
+    button {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #1769aa;
+      color: white;
+      font-size: 16px;
+      margin-top: 12px;
+    }
+    footer {
+      text-align: center;
+      color: #64748b;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MCN TEAM</h1>
+    <p>Attendance Management System</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Welcome!</h2>
+      <p>MCN Team Attendance App</p>
+      <p id="today"></p>
+      <button onclick="alert('Login module coming soon!')">
+        Admin Login
+      </button>
+    </section>
+  </main>
+
+  <footer>MCN Vijayawada</footer>
+
+  <script>
+    document.getElementById("today").textContent =
+      "Date: " + new Date().toLocaleDateString("en-IN");
+  </script>
+</body>
+</html>
